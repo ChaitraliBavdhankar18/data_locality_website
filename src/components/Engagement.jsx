@@ -6,6 +6,8 @@ import {
   recordRating
 } from "../utils/counters";
 
+const WEBSITE_URL = "https://data-locality-react.vercel.app/";
+
 export default function Engagement() {
   const [liked, setLiked] = useState(false);
   const [rating, setRating] = useState(0);
@@ -30,12 +32,13 @@ export default function Engagement() {
         await navigator.share({
           title: "Data Locality",
           text: "Explore and learn about Data Locality!",
-          url: window.location.href
+          url: WEBSITE_URL
         });
       } else if (navigator.clipboard) {
-        await navigator.clipboard.writeText(window.location.href);
+        await navigator.clipboard.writeText(WEBSITE_URL);
+        setMessage("Website link copied successfully!");
       } else {
-        setMessage("Sharing is not supported in this browser.");
+        setMessage("Please copy this link manually: " + WEBSITE_URL);
         return;
       }
 
